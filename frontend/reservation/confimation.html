@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation de Réservation - Yuding</title>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/confirmationStyle.css">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const isDark = savedTheme === 'dark' || (!savedTheme && systemPrefersDark);
+            
+            if (isDark) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+</head>
+<body>
+<header>
+    <img src="image/logo1.png" alt="Logo" class="logo">
+    <button id="darkModeToggle" class="dark-mode-toggle" title="Basculer le mode sombre" aria-label="Basculer le mode sombre">
+        <i class="fas fa-moon" id="darkModeIcon"></i>
+    </button>
+</header>
+
+<div class="container">
+    <div class="success-icon">
+        <i class="fas fa-check-circle"></i>
+    </div>
+    <h1>Réservation Confirmée !</h1>
+    <p>Félicitations ! Votre réservation a été effectuée avec succès. Votre paiement a été traité et vous recevrez bientôt un email de confirmation avec tous les détails.</p>
+    <p>Nous vous remercions pour votre confiance et nous sommes impatients de vous accueillir lors de votre voyage avec <strong>Yuding</strong>.</p>
+    <a href="index.html" class="btn">
+        <i class="fas fa-home"></i>
+        Retour à l'accueil
+    </a>
+</div>
+
+<script>
+function initDarkMode() {
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    const darkModeIcon = document.getElementById('darkModeIcon');
+    const html = document.documentElement;
+    
+    const savedTheme = localStorage.getItem('theme');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const isDark = savedTheme === 'dark' || (!savedTheme && systemPrefersDark);
+    
+    if (isDark) {
+        html.setAttribute('data-theme', 'dark');
+        darkModeIcon.className = 'fas fa-sun';
+        darkModeToggle.classList.add('active');
+    } else {
+        html.removeAttribute('data-theme');
+        darkModeIcon.className = 'fas fa-moon';
+        darkModeToggle.classList.remove('active');
+    }
+    
+    darkModeToggle.addEventListener('click', function() {
+        const currentTheme = html.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        
+        if (newTheme === 'dark') {
+            html.setAttribute('data-theme', 'dark');
+            darkModeIcon.className = 'fas fa-sun';
+            darkModeToggle.classList.add('active');
+        } else {
+            html.removeAttribute('data-theme');
+            darkModeIcon.className = 'fas fa-moon';
+            darkModeToggle.classList.remove('active');
+        }
+        
+        localStorage.setItem('theme', newTheme);
+        
+        html.style.transition = 'all 0.3s ease';
+        setTimeout(() => {
+            html.style.transition = '';
+        }, 300);
+    });
+    
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+        if (!localStorage.getItem('theme')) {
+            const newTheme = e.matches ? 'dark' : 'light';
+            if (newTheme === 'dark') {
+                html.setAttribute('data-theme', 'dark');
+                darkModeIcon.className = 'fas fa-sun';
+                darkModeToggle.classList.add('active');
+            } else {
+                html.removeAttribute('data-theme');
+                darkModeIcon.className = 'fas fa-moon';
+                darkModeToggle.classList.remove('active');
+            }
+        }
+    });
+}
+
+document.addEventListener('DOMContentLoaded', initDarkMode);
+</script>
+</body>
+</html>
